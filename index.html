@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Practice - ChatGPT Style</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Prism.js for Syntax Highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+</head>
+<body class="dark-mode">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <button class="new-chat">
+                <i class="fas fa-plus"></i> New chat
+            </button>
+            <div class="chat-history">
+                <div class="history-item active" data-target="practical1">
+                    <i class="far fa-message"></i>
+                    <span>Practical 1</span>
+                </div>
+                <div class="history-item" data-target="practical2">
+                    <i class="far fa-message"></i>
+                    <span>Practical 2</span>
+                </div>
+                <div class="history-item" data-target="practical3">
+                    <i class="far fa-message"></i>
+                    <span>Practical 3</span>
+                </div>
+                <div class="history-item" data-target="examLearning">
+                    <i class="far fa-message"></i>
+                    <span>Exam Learning</span>
+                </div>
+                <div class="history-item" data-target="syllabus">
+                    <i class="far fa-message"></i>
+                    <span>Original Syllabus</span>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff" alt="User">
+                    <span>Gaurav</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="chat-header">
+                <div class="model-picker">
+                    <span id="activeChatTitle">Practical 1</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square"></i>
+            </div>
+
+            <!-- Practical 1 Display -->
+            <div class="chat-display active" id="practical1">
+                <div class="message user-message">
+                    <div class="avatar">G</div>
+                    <div class="content">Please provide the solutions for Practical 1: Factorial (Iterative/Recursive) and Fibonacci (Iterative/Recursive) in C++ and Python.</div>
+                </div>
+                <div class="message ai-message">
+                    <div class="avatar ai-avatar">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L1 12L12 22L23 12L12 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="content">
+                        <h3>1. Factorial – Iterative Approach</h3>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int factorial(int n) {
+    int result = 1;
+    for (int i = 2; i &lt;= n; i++) {
+        result *= i;
+    }
+    return result;
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    cout &lt;&lt; factorial(n) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+                        </div>
+                        <div class="code-container">
+                            <div class="code-header"><span>python</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-python">def factorial(n):
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+if __name__ == "__main__":
+    n = int(input())
+    print(factorial(n))</code></pre>
+                        </div>
+
+                        <h3>1. Factorial – Recursive Approach</h3>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int factorial(int n) {
+    if (n &lt;= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    cout &lt;&lt; factorial(n) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+                        </div>
+                        <div class="code-container">
+                            <div class="code-header"><span>python</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-python">def factorial(n):
+    return 1 if n &lt;= 1 else n * factorial(n - 1)
+
+if __name__ == "__main__":
+    n = int(input())
+    print(factorial(n))</code></pre>
+                        </div>
+
+                        <h3>2. Fibonacci Series – Recursive Approach</h3>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void fibo(int a, int b, int n) {
+    int next = a + b;
+    if (next &gt;= n) return;
+    cout &lt;&lt; next &lt;&lt; " ";
+    fibo(b, next, n);
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    if (n &gt; 0) cout &lt;&lt; "0 ";
+    if (n &gt; 1) cout &lt;&lt; "1 ";
+    fibo(0, 1, n);
+    return 0;
+}</code></pre>
+                        </div>
+                        <div class="code-container">
+                            <div class="code-header"><span>python</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-python">def fibo(a, b, n):
+    nxt = a + b
+    if nxt &gt;= n:
+        return
+    print(nxt, end=" ")
+    fibo(b, nxt, n)
+
+if __name__ == "__main__":
+    n = int(input())
+    if n &gt; 0:
+        print("0", end=" ")
+    if n &gt; 1:
+        print("1", end=" ")
+    fibo(0, 1, n)</code></pre>
+                        </div>
+
+                        <h3>2. Fibonacci Series – Iterative Approach</h3>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+
+    int a = 0, b = 1;
+    if (n &gt; 0) cout &lt;&lt; a &lt;&lt; " ";
+    while (b &lt; n) {
+        cout &lt;&lt; b &lt;&lt; " ";
+        int next = a + b;
+        a = b;
+        b = next;
+    }
+    return 0;
+}</code></pre>
+                        </div>
+                        <div class="code-container">
+                            <div class="code-header"><span>python</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-python">if __name__ == "__main__":
+    n = int(input())
+    a, b = 0, 1
+    if n &gt; 0:
+        print(a, end=" ")
+    while b &lt; n:
+        print(b, end=" ")
+        a, b = b, a + b</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practical 2 Display -->
+            <div class="chat-display" id="practical2">
+                <div class="message user-message">
+                    <div class="avatar">G</div>
+                    <div class="content">Please provide Practical 2: Searching, Insertion Sort, Two Sum, and Find Missing Numbers.</div>
+                </div>
+                <div class="message ai-message">
+                    <div class="avatar ai-avatar">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L1 12L12 22L23 12L12 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="content">
+                        <h3>1. Searching Algorithm Analysis (Linear & Binary Search)</h3>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int linearSearch(const vector&lt;int&gt;&amp; arr, int x, int&amp; comp) {
+    comp = 0;
+    for (size_t i = 0; i &lt; arr.size(); i++) {
+        comp++;
+        if (arr[i] == x) return i + 1; // 1‑based index
+    }
+    return -1;
+}
+
+int binarySearch(const vector&lt;int&gt;&amp; arr, int x, int&amp; comp) {
+    comp = 0;
+    int left = 0, right = arr.size() - 1;
+    while (left &lt;= right) {
+        comp++;
+        int mid = left + (right - left) / 2;
+        if (arr[mid] == x) return mid + 1;
+        if (arr[mid] &lt; x) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; arr[i];
+    int x;
+    cin &gt;&gt; x;
+
+    int linComp, binComp;
+    int posLin = linearSearch(arr, x, linComp);
+    int posBin = binarySearch(arr, x, binComp);
+
+    cout &lt;&lt; posLin &lt;&lt; " " &lt;&lt; linComp &lt;&lt; " " &lt;&lt; binComp &lt;&lt; endl;
+    return 0;
+}</code></pre>
+                        </div>
+                        <div class="code-container">
+                            <div class="code-header"><span>python</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-python">def linear_search(arr, x):
+    comp = 0
+    for i, val in enumerate(arr):
+        comp += 1
+        if val == x:
+            return i + 1, comp
+    return -1, comp
+
+def binary_search(arr, x):
+    comp = 0
+    left, right = 0, len(arr) - 1
+    while left &lt;= right:
+        comp += 1
+        mid = (left + right) // 2
+        if arr[mid] == x:
+            return mid + 1, comp
+        elif arr[mid] &lt; x:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1, comp
+
+if __name__ == "__main__":
+    n = int(input())
+    arr = list(map(int, input().split()))
+    x = int(input())
+
+    pos_lin, comp_lin = linear_search(arr, x)
+    pos_bin, comp_bin = binary_search(arr, x)
+
+    print(pos_lin, comp_lin, comp_bin)</code></pre>
+                        </div>
+
+                        <h3>2. Insertion Sort Algorithm Analysis</h3>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int insertionSortComparisons(vector&lt;int&gt;&amp; arr) {
+    int comp = 0;
+    int n = arr.size();
+    for (int i = 1; i &lt; n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; arr[j] &gt; key) {
+            comp++;
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        if (j &gt;= 0) comp++; // comparison that fails the while condition
+        arr[j + 1] = key;
+    }
+    return comp;
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; arr[i];
+
+    int comparisons = insertionSortComparisons(arr);
+    cout &lt;&lt; comparisons &lt;&lt; endl;
+    return 0;
+}</code></pre>
+                        </div>
+                        <div class="code-container">
+                            <div class="code-header"><span>python</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-python">def insertion_sort_comparisons(arr):
+    comp = 0
+    n = len(arr)
+    for i in range(1, n):
+        key = arr[i]
+        j = i - 1
+        while j &gt;= 0 and arr[j] &gt; key:
+            comp += 1
+            arr[j + 1] = arr[j]
+            j -= 1
+        if j &gt;= 0:
+            comp += 1  # the comparison that fails the while condition
+        arr[j + 1] = key
+    return comp
+
+if __name__ == "__main__":
+    n = int(input())
+    arr = list(map(int, input().split()))
+    print(insertion_sort_comparisons(arr))</code></pre>
+                        </div>
+
+                        <h3>3. Two Sum 2</h3>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;unordered_map&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; nums;
+    int x;
+    while (cin &gt;&gt; x) {
+        nums.push_back(x);
+        if (cin.peek() == '\n') break;
+    }
+    int target;
+    cin &gt;&gt; target;
+
+    unordered_map&lt;int, int&gt; mp;
+    for (int i = 0; i &lt; nums.size(); i++) {
+        int complement = target - nums[i];
+        if (mp.find(complement) != mp.end()) {
+            cout &lt;&lt; mp[complement] &lt;&lt; " " &lt;&lt; i &lt;&lt; endl;
+            break;
+        }
+        mp[nums[i]] = i;
+    }
+    return 0;
+}</code></pre>
+                        </div>
+                        <div class="code-container">
+                            <div class="code-header"><span>python</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-python">def two_sum(nums, target):
+    seen = {}
+    for i, num in enumerate(nums):
+        complement = target - num
+        if complement in seen:
+            return [seen[complement], i]
+        seen[num] = i
+
+if __name__ == "__main__":
+    nums = list(map(int, input().split()))
+    target = int(input())
+    result = two_sum(nums, target)
+    print(result[0], result[1])</code></pre>
+                        </div>
+
+                        <h3>4. Find Missing Numbers</h3>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; arr[i];
+
+    vector&lt;bool&gt; present(n + 1, false);
+    for (int num : arr) {
+        if (num &gt;= 1 &amp;&amp; num &lt;= n) present[num] = true;
+    }
+
+    vector&lt;int&gt; missing;
+    for (int i = 1; i &lt;= n; i++) {
+        if (!present[i]) missing.push_back(i);
+    }
+
+    if (missing.empty()) {
+        cout &lt;&lt; -1 &lt;&lt; endl;
+    } else {
+        for (size_t i = 0; i &lt; missing.size(); i++) {
+            if (i &gt; 0) cout &lt;&lt; " ";
+            cout &lt;&lt; missing[i];
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre>
+                        </div>
+                        <div class="code-container">
+                            <div class="code-header"><span>python</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-python">if __name__ == "__main__":
+    n = int(input())
+    arr = list(map(int, input().split()))
+
+    present = [False] * (n + 1)
+    for num in arr:
+        if 1 &lt;= num &lt;= n:
+            present[num] = True
+
+    missing = [i for i in range(1, n + 1) if not present[i]]
+
+    if not missing:
+        print(-1)
+    else:
+        print(' '.join(map(str, missing)))</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practical 3 Display -->
+            <div class="chat-display" id="practical3">
+                <div class="message user-message">
+                    <div class="avatar">G</div>
+                    <div class="content">Please provide Practical 3: Divide and Conquer (Merge Sort & Quick Sort).</div>
+                </div>
+                <div class="message ai-message">
+                    <div class="avatar ai-avatar">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L1 12L12 22L23 12L12 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="content">
+                        <h3>Divide and Conquer Strategy (Merge Sort & Quick Sort)</h3>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+// Merge sort
+void merge(vector&lt;int&gt;&amp; arr, int left, int mid, int right) {
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+    vector&lt;int&gt; L(n1), R(n2);
+    for (int i = 0; i &lt; n1; i++) L[i] = arr[left + i];
+    for (int j = 0; j &lt; n2; j++) R[j] = arr[mid + 1 + j];
+    int i = 0, j = 0, k = left;
+    while (i &lt; n1 &amp;&amp; j &lt; n2) {
+        if (L[i] &lt;= R[j]) arr[k++] = L[i++];
+        else arr[k++] = R[j++];
+    }
+    while (i &lt; n1) arr[k++] = L[i++];
+    while (j &lt; n2) arr[k++] = R[j++];
+}
+
+void mergeSort(vector&lt;int&gt;&amp; arr, int left, int right) {
+    if (left &lt; right) {
+        int mid = left + (right - left) / 2;
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + 1, right);
+        merge(arr, left, mid, right);
+    }
+}
+
+// Quick sort
+int partition(vector&lt;int&gt;&amp; arr, int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;
+    for (int j = low; j &lt; high; j++) {
+        if (arr[j] &lt;= pivot) {
+            i++;
+            swap(arr[i], arr[j]);
+        }
+    }
+    swap(arr[i + 1], arr[high]);
+    return i + 1;
+}
+
+void quickSort(vector&lt;int&gt;&amp; arr, int low, int high) {
+    if (low &lt; high) {
+        int pi = partition(arr, low, high);
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; arr(n);
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; arr[i];
+
+    vector&lt;int&gt; arrMerge = arr;
+    mergeSort(arrMerge, 0, n - 1);
+    for (int i = 0; i &lt; n; i++) {
+        if (i &gt; 0) cout &lt;&lt; ",";
+        cout &lt;&lt; arrMerge[i];
+    }
+    cout &lt;&lt; endl;
+
+    vector&lt;int&gt; arrQuick = arr;
+    quickSort(arrQuick, 0, n - 1);
+    for (int i = 0; i &lt; n; i++) {
+        if (i &gt; 0) cout &lt;&lt; ",";
+        cout &lt;&lt; arrQuick[i];
+    }
+    cout &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+                        </div>
+                        <div class="code-container">
+                            <div class="code-header"><span>python</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-python">def merge_sort(arr):
+    if len(arr) &lt;= 1:
+        return arr
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+    return merge(left, right)
+
+def merge(left, right):
+    result = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+
+def quick_sort(arr):
+    if len(arr) &lt;= 1:
+        return arr
+    pivot = arr[-1]
+    left = [x for x in arr[:-1] if x &lt;= pivot]
+    right = [x for x in arr[:-1] if x &gt; pivot]
+    return quick_sort(left) + [pivot] + quick_sort(right)
+
+if __name__ == "__main__":
+    n = int(input())
+    arr = list(map(int, input().split()))
+
+    sorted_merge = merge_sort(arr)
+    print(','.join(map(str, sorted_merge)))
+
+    sorted_quick = quick_sort(arr)
+    print(','.join(map(str, sorted_quick)))</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exam Learning Display -->
+            <div class="chat-display" id="examLearning">
+                <div class="message user-message">
+                    <div class="avatar">G</div>
+                    <div class="content">Can you provide the syllabus for the upcoming exam?</div>
+                </div>
+                <div class="message ai-message">
+                    <div class="avatar ai-avatar">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L1 12L12 22L23 12L12 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="content">
+                        <h2>Internal Practical Exam - Complete Solutions (HackerRank Format)</h2>
+                        <p>All solutions below are optimized for HackerRank, reading from <code>stdin</code> and writing to <code>stdout</code>.</p>
+
+                        <hr>
+                        <h3>1. Factorial – Iterative & Recursive</h3>
+                        
+                        <h4>1.1 Iterative Approach (C++)</h4>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+long long factorialIterative(int n) {
+    long long result = 1;
+    for (int i = 2; i &lt;= n; i++) result *= i;
+    return result;
+}
+
+int main() {
+    int n;
+    if (cin &gt;&gt; n) cout &lt;&lt; factorialIterative(n) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+                        </div>
+
+                        <h4>1.1 Iterative Approach (Python)</h4>
+                        <div class="code-container">
+                            <div class="code-header"><span>python</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-python">def factorial_iterative(n):
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+if __name__ == "__main__":
+    try:
+        n = int(input())
+        print(factorial_iterative(n))
+    except EOFError:
+        pass</code></pre>
+                        </div>
+
+                        <h4>1.2 Recursive Approach (C++)</h4>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+long long factorialRecursive(int n) {
+    if (n &lt;= 1) return 1;
+    return (long long)n * factorialRecursive(n - 1);
+}
+
+int main() {
+    int n;
+    if (cin &gt;&gt; n) cout &lt;&lt; factorialRecursive(n) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+                        </div>
+
+                        <h4>1.2 Recursive Approach (Python)</h4>
+                        <div class="code-container">
+                            <div class="code-header"><span>python</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-python">import sys
+sys.setrecursionlimit(2000)
+
+def factorial_recursive(n):
+    if n &lt;= 1: return 1
+    return n * factorial_recursive(n - 1)
+
+if __name__ == "__main__":
+    line = sys.stdin.readline()
+    if line:
+        print(factorial_recursive(int(line.strip())))</code></pre>
+                        </div>
+
+                        <hr>
+                        <h3>2. Fibonacci Sequence (up to n)</h3>
+                        
+                        <h4>2.1 Iterative (C++)</h4>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int limit;
+    cin &gt;&gt; limit;
+    if (limit &lt; 0) return 0;
+    cout &lt;&lt; 0;
+    if (limit == 0) return 0;
+    int a = 0, b = 1;
+    while (b &lt;= limit) {
+        cout &lt;&lt; " " &lt;&lt; b;
+        int next = a + b;
+        a = b;
+        b = next;
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+                        </div>
+
+                        <h4>2.1 Iterative (Python)</h4>
+                        <div class="code-container">
+                            <div class="code-header"><span>python</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-python">def fib(limit):
+    if limit &lt; 0: return
+    print(0, end="")
+    if limit == 0: return
+    a, b = 0, 1
+    while b &lt;= limit:
+        print(f" {b}", end="")
+        a, b = b, a + b
+    print()
+
+if __name__ == "__main__":
+    try:
+        n = int(input())
+        fib(n)
+    except: pass</code></pre>
+                        <hr>
+                        <h3>3. Searching & Sorting Analysis</h3>
+                        
+                        <h4>3.1 Binary Search (C++)</h4>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int binarySearch(vector&lt;int&gt;&amp; arr, int target) {
+    int l = 0, r = arr.size() - 1;
+    while (l &lt;= r) {
+        int m = l + (r - l) / 2;
+        if (arr[m] == target) return m;
+        if (arr[m] &lt; target) l = m + 1;
+        else r = m - 1;
+    }
+    return -1;
+}
+
+int main() {
+    int n, target;
+    if (!(cin &gt;&gt; n)) return 0;
+    vector&lt;int&gt; arr(n);
+    for(int i=0; i&lt;n; i++) cin &gt;&gt; arr[i];
+    cin &gt;&gt; target;
+    sort(arr.begin(), arr.end());
+    cout &lt;&lt; binarySearch(arr, target) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+                        </div>
+
+                        <h4>3.2 Quick Sort (Python)</h4>
+                        <div class="code-container">
+                            <div class="code-header"><span>python</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-python">def partition(arr, low, high):
+    pivot = arr[high]
+    i = low - 1
+    for j in range(low, high):
+        if arr[j] &lt;= pivot:
+            i += 1
+            arr[i], arr[j] = arr[j], arr[i]
+    arr[i+1], arr[high] = arr[high], arr[i+1]
+    return i + 1
+
+def quick_sort(arr, low, high):
+    if low &lt; high:
+        pi = partition(arr, low, high)
+        quick_sort(arr, low, pi - 1)
+        quick_sort(arr, low, pi + 1)
+
+if __name__ == "__main__":
+    import sys
+    data = sys.stdin.read().split()
+    if data:
+        n = int(data[0])
+        arr = [int(x) for x in data[1:n+1]]
+        quick_sort(arr, 0, n - 1)
+        print(*(arr))</code></pre>
+                        </div>
+
+                        <hr>
+                        <h3>4. Two Sum (All Approaches)</h3>
+
+                        <h4>4.1 Optimized Hash Map (C++)</h4>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;unordered_map&gt;
+using namespace std;
+
+int main() {
+    int n, target;
+    if (!(cin &gt;&gt; n)) return 0;
+    vector&lt;int&gt; arr(n);
+    for(int i=0; i&lt;n; i++) cin &gt;&gt; arr[i];
+    cin &gt;&gt; target;
+    
+    unordered_map&lt;int, int&gt; m;
+    for(int i=0; i&lt;n; i++) {
+        int diff = target - arr[i];
+        if(m.count(diff)) {
+            cout &lt;&lt; m[diff] &lt;&lt; " " &lt;&lt; i &lt;&lt; endl;
+            return 0;
+        }
+        m[arr[i]] = i;
+    }
+    return 0;
+}</code></pre>
+                        </div>
+                        <hr>
+                        <h3>5. Find Missing Numbers</h3>
+                        
+                        <h4>5.1 XOR Approach (Python)</h4>
+                        <div class="code-container">
+                            <div class="code-header"><span>python</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-python">def find_missing(arr, n):
+    xor_all = 0
+    for i in range(1, n + 1): xor_all ^= i
+    xor_arr = 0
+    for x in arr: xor_arr ^= x
+    return xor_all ^ xor_arr
+
+if __name__ == "__main__":
+    import sys
+    line1 = sys.stdin.readline()
+    if line1:
+        n = int(line1.strip())
+        arr = list(map(int, sys.stdin.readline().split()))
+        print(find_missing(arr, n))</code></pre>
+                        </div>
+
+                        <hr>
+                        <h3>6. Divide & Conquer</h3>
+                        <h4>Merge Sort (C++)</h4>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void merge(vector&lt;int&gt;&amp; a, int l, int m, int r) {
+    vector&lt;int&gt; tmp;
+    int i = l, j = m + 1;
+    while(i &lt;= m &amp;&amp; j &lt;= r) tmp.push_back(a[i] &lt; a[j] ? a[i++] : a[j++]);
+    while(i &lt;= m) tmp.push_back(a[i++]);
+    while(j &lt;= r) tmp.push_back(a[j++]);
+    for(int k=0; k&lt;tmp.size(); k++) a[l+k] = tmp[k];
+}
+
+void mergeSort(vector&lt;int&gt;&amp; a, int l, int r) {
+    if(l &lt; r) {
+        int m = l + (r - l) / 2;
+        mergeSort(a, l, m);
+        mergeSort(a, m+1, r);
+        merge(a, l, m, r);
+    }
+}
+
+int main() {
+    int n; cin &gt;&gt; n;
+    vector&lt;int&gt; a(n);
+    for(int i=0; i&lt;n; i++) cin &gt;&gt; a[i];
+    mergeSort(a, 0, n-1);
+    for(int x : a) cout &lt;&lt; x &lt;&lt; " ";
+    return 0;
+}</code></pre>
+                        </div>
+
+                        <hr>
+                        <h3>7. Greedy Approach</h3>
+                        <h4>Fractional Knapsack (C++)</h4>
+                        <div class="code-container">
+                            <div class="code-header"><span>cpp</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+struct Item { int v, w; double r; };
+bool cmp(Item a, Item b) { return a.r &gt; b.r; }
+
+int main() {
+    int n, W; cin &gt;&gt; n &gt;&gt; W;
+    vector&lt;Item&gt; items(n);
+    for(int i=0; i&lt;n; i++) {
+        cin &gt;&gt; items[i].v &gt;&gt; items[i].w;
+        items[i].r = (double)items[i].v / items[i].w;
+    }
+    sort(items.begin(), items.end(), cmp);
+    double ans = 0;
+    for(auto&amp; it : items) {
+        if(W &gt;= it.w) { ans += it.v; W -= it.w; }
+        else { ans += it.v * ((double)W / it.w); break; }
+    }
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; ans &lt;&lt; endl;
+    return 0;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Original Syllabus Display -->
+            <div class="chat-display" id="syllabus">
+                <div class="message user-message">
+                    <div class="avatar">G</div>
+                    <div class="content">Please provide the solutions for the original syllabus.</div>
+                </div>
+                <div class="message ai-message">
+                    <div class="avatar ai-avatar">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L1 12L12 22L23 12L12 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="content">
+                        <p>Below are the implementations for the algorithms mentioned in your original syllabus.</p>
+                        <!-- 1.1 Factorial -->
+                        <h3>1.1 Factorial (Iterative & Recursive)</h3>
+                        <div class="code-container">
+                            <div class="code-header"><span>javascript</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code>// Iterative Approach
+function factorialIterative(n) {
+    let result = 1;
+    for (let i = 2; i &lt;= n; i++) result *= i;
+    return result;
+}
+
+// Recursive Approach
+function factorialRecursive(n) {
+    if (n === 0 || n === 1) return 1;
+    return n * factorialRecursive(n - 1);
+}</code></pre>
+                        </div>
+                        <!-- ... rest of original content ... -->
+                        <h3>Two Sum (Hash Map)</h3>
+                        <div class="code-container">
+                            <div class="code-header"><span>javascript</span><button class="copy-btn"><i class="far fa-copy"></i> Copy code</button></div>
+                            <pre><code>function twoSumHashMap(nums, target) {
+    let map = new Map();
+    for (let i = 0; i &lt; nums.length; i++) {
+        let complement = target - nums[i];
+        if (map.has(complement)) return [map.get(complement), i];
+        map.set(nums[i], i);
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <input type="text" placeholder="Message Algorithm Assistant...">
+                    <button class="send-btn"><i class="fas fa-arrow-up"></i></button>
+                </div>
+                <div class="disclaimer">
+                    Free Research Preview. Algorithm Assistant may provide inaccurate info about people, places, or facts.
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Prism.js Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
